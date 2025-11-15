@@ -16,9 +16,13 @@ app.use(express.json({ limit: "10mb" }));
 
 // Configure CORS for frontend + credentials
 app.use(cors({
-  origin: process.env.FRONTEND_URL, // set in Render environment variables
-  credentials: true,
+  origin: [
+    'http://localhost:5173', // local Vite dev
+    'https://buildmycv-frontend.vercel.app' // Vercel production
+  ],
+  credentials: true
 }));
+
 
 // static uploads folder (images)
 app.use("/uploads", express.static(path.resolve("uploads")));
