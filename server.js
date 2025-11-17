@@ -18,7 +18,7 @@ app.use(express.json({ limit: "10mb" }));
 app.use(cors({
   origin: [
     'http://localhost:5173', // local Vite dev
-    'https://buildmycv-frontend.vercel.app' // Vercel production
+    'https://build-my-cv-frontend.vercel.app' // Vercel production
   ],
   credentials: true
 }));
